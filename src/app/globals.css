@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #0f0f0f; /* Deep matte black */
+  --color-foreground: #ededed;
+  
+  --color-primary: #1d4ed8; /* Royal blue */
+  --color-primary-glow: rgba(29, 78, 216, 0.5);
+  
+  --color-accent: #06b6d4; /* Neon cyan */
+  --color-accent-glow: rgba(6, 182, 212, 0.5);
+  
+  --color-purple-shimmer: rgba(139, 92, 246, 0.15); /* Subtle purple shimmer */
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-poppins);
+}
+
+/* Custom base styles */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), sans-serif;
+}
+
+/* Glassmorphism utilities */
+@utility glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@utility glass-hover {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Animations and glowing */
+@utility glow-cyan {
+  box-shadow: 0 0 20px var(--color-accent-glow);
+}
+
+@utility glow-blue {
+  box-shadow: 0 0 20px var(--color-primary-glow);
+}
+
+@utility text-glow {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0f0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Base selection color */
+::selection {
+  background-color: var(--color-primary);
+  color: white;
 }
